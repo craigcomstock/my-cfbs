@@ -5,6 +5,14 @@
   "git": true,
   "build": [
     {
+      "name": "masterfiles",
+      "description": "Official CFEngine Masterfiles Policy Framework (MPF)",
+      "url": "https://github.com/cfengine/masterfiles",
+      "commit": "8be447f34b471245ff4ff9a9bb91a7a95d92f1a1",
+      "added_by": "cfbs add",
+      "steps": ["run ./prepare.sh -y", "copy ./ ./"]
+    },
+    {
       "name": "package-module-android-application",
       "description": "Android application package module.",
       "url": "https://github.com/craigcomstock/cfengine-android-helpers",
@@ -147,14 +155,6 @@
         "policy_files services/cfbs/test-custom-inventory.cf",
         "bundles test_custom_inventory"
       ]
-    },
-    {
-      "name": "masterfiles",
-      "description": "Official CFEngine Masterfiles Policy Framework (MPF)",
-      "url": "https://github.com/cfengine/masterfiles",
-      "commit": "8be447f34b471245ff4ff9a9bb91a7a95d92f1a1",
-      "added_by": "cfbs add",
-      "steps": ["run ./prepare.sh -y", "copy ./ ./"]
     },
     {
       "name": "./ent-13756-build-always/",
