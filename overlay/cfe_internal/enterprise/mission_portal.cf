@@ -111,14 +111,12 @@ bundle agent cfe_internal_enterprise_mission_portal
           "$(php_fpm_www_pool_max_spare_servers_calculated)"
         );
 
-      "cfengine_enterprise_mission_portal_debug_php_fpm"
+      "debug_php_fpm_data"
         comment => "If cfengine_enterprise_mission_portal_debug_php_fpm class is set in cmdb or default namespace enable debugging",
-        string => ifelse(
+        data => '{"cfengine_enterprise_mission_portal_debug_php_fpm":true}',
+        if => or(
           "data:cfengine_enterprise_mission_portal_debug_php_fpm",
-          "true",
-          "default:cfengine_enterprise_mission_portal_debug_php_fpm",
-          "true",
-          "",
+          "default:cfengine_enterprise_mission_portal_debug_php_fpm"
         );
 
       "php_fpm_state"
@@ -129,8 +127,8 @@ bundle agent cfe_internal_enterprise_mission_portal
           "start_servers":"${php_fpm_www_pool_start_servers}",
           "min_spare_servers":"${php_fpm_www_pool_min_spare_servers}",
           "max_spare_servers":"${php_fpm_www_pool_max_spare_servers}",
-          "cfengine_enterprise_mission_portal_debug_php_fpm":"${cfengine_enterprise_mission_portal_debug_php_fpm}"
-         }'
+          }',
+          '${debug_php_fpm_data}'
         );
 
   files:
